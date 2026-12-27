@@ -25,7 +25,7 @@ Read only the references needed for the current operation:
 
 ## 1. Establish the environment
 
-Use current tool discovery and local version information; a documented tool is not proof it is available. Run a read-only status check once, identify project, plugins and audio transport capabilities, and record unsupported functions. If unavailable, consult setup and propose the least-change installation. Use native Windows access for the local Windows DAW. Do not assume a cloud executor sees the DAW or its files.
+Use current tool discovery and local version information; a documented tool is not proof it is available. Run a read-only status check once, identify project, plugins and audio transport capabilities, and record unsupported functions. If unavailable, consult setup and propose the least-change installation. For a combined Windows setup and smoke test when working from the source repository, also follow its docs/local-bootstrap.md and preserve a private run report/resume checkpoint. In an installed standalone skill use setup and acceptance directly. Do not claim local audio or DAW compatibility before actual tests. Use native Windows access for the local Windows DAW. Do not assume a cloud executor sees the DAW or its files.
 
 Prefer FL-MCP's verified tool schemas and on-demand guides. Prefer native FL API, then FL's focused UI/piano-roll script, then saved-copy file operations and CLI render, then narrow desktop control. Use generic WindowsMCP only where necessary with explicit user authorization. Never invent callable tools or parameters. Never bind notes/automation to unverified indices or plugin IDs.
 

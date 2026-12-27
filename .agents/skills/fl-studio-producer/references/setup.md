@@ -10,7 +10,7 @@ On Windows, read the user's actual machine (not a cloud copy). Record:
 - Serum 1 exact build and actually installed VST2 (.dll) / VST3 (.vst3) format; detect Serum 2 separately only if present, licensed installed plugin versions, available stock synths/effects, FabFilter/Valhalla if present, plugin format and architecture.
 - User-approved sample/preset roots, free storage and RAM, whether output is ASIO or another device, whether FL is currently playing/recording.
 
-Return a short missing-component plan. Ask before new installs, driver creation, config/registry changes, network downloads, UI control and closing/restarting FL. Do not change licensing, system execution policy, antivirus, audio drivers or software versions to make a demo work. Do not replace existing MCP configuration; back up before merging. Respect existing MIDI ports and never connect two write-capable bridges to the same live project.
+Return a short missing-component plan. Seek one consolidated, specific approval for proposed installs, downloads, configuration and disposable project tests; separately confirm unexpected or out-of-scope changes such as driver/elevation, GUI control or closing/restarting FL. Honor host prompts and never override permissions. Do not change licensing, system execution policy, antivirus, audio drivers or software versions to make a demo work. Do not replace existing MCP configuration; back up before merging. Respect existing MIDI ports and never connect two write-capable bridges to the same live project.
 
 ## 2. Primary FL-MCP path (Windows)
 
@@ -46,7 +46,7 @@ codex mcp add fl-studio -- $FlMcp
 codex mcp list
 ```
 
-Confirm upstream entrypoint starts a stdio server with no subcommand at the installed revision; the README uses `fl-mcp` that way. Check `/mcp` and discover tools in a new session. Never overwrite an existing `fl-studio` entry without comparing it.
+Confirm upstream entrypoint starts a stdio server with no subcommand at the installed revision; the README uses `fl-mcp` that way. Check `/mcp` and actual active tools; registration does not guarantee the already-open session can use them. If required, save a private checkpoint and continue in a resumed or fresh session, using the installed CLI's documented mechanism. Never overwrite an existing `fl-studio` entry without comparing it.
 
 Example TOML (replace placeholder paths; consult config schema/version for policy options):
 
@@ -72,4 +72,4 @@ A render may need a larger measured timeout; do not apply a large timeout global
 
 Write a compact per-machine record, e.g. `capabilities.local.json`, containing versions, bridge revision and protocol, actual MCP schemas, validated operations, plugin ID/version/format, approved roots, model modality and result transport, render limits, failed tests and next steps. Use statuses `verified_local`, `reported_upstream`, `unsupported`, or `untested`. Invalidate affected entries after plugin/DAW/CLI upgrades or configuration changes. Do not expose paths, secrets or private project names in public reports.
 
-After setup, run the staged acceptance tests. A successful package install or tool listing is not acceptance.
+After setup, run the staged acceptance tests. A successful package install or tool listing is not acceptance. Source-repository bootstrap additionally provides scripts/preflight.py (read-only candidate inventory), templates/run-report.json and scripts/check_run_report.py (consistency checks). These are repository resources, not mandatory dependencies of an installed standalone skill.

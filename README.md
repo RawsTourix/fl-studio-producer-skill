@@ -2,7 +2,7 @@
 
 A local, model-agnostic agent skill for producing editable FL Studio projects from musical ideas, including original beatbox recordings, humming, MIDI and existing projects. Designed for GPT-6.3 Astra in Codex, with fallbacks for agents without native audio input.
 
-**Status: research-backed initial skill, not a tested end-to-end integration.** The upstream interfaces have been inspected; the Windows/FL Studio/Serum and Codex audio-return tests still need to run on a real production workstation.
+**Status: research-backed skill with tested portable bootstrap helpers, not a tested end-to-end Windows integration.** The upstream interfaces have been inspected; the Windows/FL Studio/Serum and Codex audio-return tests still need to run on a real production workstation.
 
 ## Design
 
@@ -27,6 +27,24 @@ Example requests:
 - `$fl-studio-producer Improve the bass sound and sidechain in a copy of this existing project; keep the musical idea intact.`
 
 Read [environment setup](.agents/skills/fl-studio-producer/references/setup.md) before installing anything. Run the [acceptance suite](.agents/skills/fl-studio-producer/references/acceptance.md) before claiming a working audio-feedback pipeline. Never upload private recordings or plugin libraries to this public repository.
+
+## One-pass local Windows setup and test
+
+- [Codex bootstrap prompt (Russian)](prompts/bootstrap-windows.md) — paste into the local Codex session from the repository root.
+- [Windows deployment runbook](docs/local-bootstrap.md) — inventory, scoped approval, setup, real acceptance gates, resume checkpoint and cleanup.
+- [Private run report template](templates/run-report.json) and [report consistency checker](scripts/check_run_report.py) — record actual evidence, not just installation status.
+- [Read-only preflight](scripts/preflight.py) — gathers bounded workstation/FL/plugin candidates with standard-library Python. Confirm paths and versions in FL itself.
+- [Field-test notes](docs/field-tests/README.md) — contribute reproducible, sanitized results after real tests.
+
+From the repository root with Python 3.10+ available (no third-party dependencies for the first test):
+
+```powershell
+python tests/test_bootstrap_helpers.py
+python scripts/preflight.py --help
+python scripts/check_run_report.py templates/run-report.json
+```
+
+Run `python tests/test_audio_probe.py` only in an environment where the MCP Python SDK is installed. This verifies protocol serialization, **not** Astra's audio perception. No Windows/FL/Serum configuration is changed by these tests.
 
 ## Research and decisions
 

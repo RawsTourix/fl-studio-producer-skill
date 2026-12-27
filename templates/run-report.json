@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "",
+  "repository_revision": "",
+  "workstation": "",
+  "model": {
+    "name": "",
+    "codex_version": "",
+    "astra_selected": false
+  },
+  "components": [],
+  "audio": {
+    "protocol_probe": "not_run",
+    "attachment_transport": "unknown",
+    "mcp_return_transport": "unknown",
+    "mcp_trials": []
+  },
+  "gates": {
+    "A0": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "A1": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "A2": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "B1": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "B2": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "B3": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "B4": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "C1": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "C2": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "C3": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "C4": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "C5": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "D1": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "D2": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    },
+    "D3": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": ""
+    }
+  },
+  "changes": [],
+  "resources": [],
+  "private_artifacts": [],
+  "remaining_actions": [],
+  "notes": []
+}

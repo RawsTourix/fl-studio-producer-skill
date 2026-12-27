@@ -27,3 +27,7 @@ renders/
 *.midi
 *.zip
 *.log
+# Local deployment reports, backups and installed tools (keep under runs/ if possible).
+private/
+*.backup.toml
+*.local.md
