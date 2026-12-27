@@ -8,7 +8,7 @@ A local, model-agnostic agent skill for producing editable FL Studio projects fr
 
 - Treat a recording as a musical sketch, not a rigid transcription.
 - Use FL-MCP as the first-choice DAW interface, pending local acceptance tests.
-- Design sounds from an initialized synthesizer patch where practical. Serum is preferred if installed; no synth is mandatory.
+- Design sounds from an initialized synthesizer patch where practical. Serum 1 is the primary Serum compatibility target (VST2/VST3 as actually installed); no synth is mandatory. No Serum 2 upgrade or serum-mcp dependency is required.
 - Keep music editable: notes, instruments, automation, mixer routing and effects inside the FLP.
 - Use deterministic local analysis and short audition renders to support the producer's judgment, not replace it.
 - Keep the skill usable for environment deployment, library inventory, production, revisions and handoff.

@@ -4,7 +4,7 @@ Research snapshot: 2026-12-27. This is a source audit, not a claim of successful
 
 ## Executive decision
 
-Adopt **FL-MCP** as the provisional main integration because it covers the most relevant production operations in a compact interface and has explicit evidence for routes beyond the MIDI scripting API. Keep the skill independent of backend details through capability discovery. Use **serum-mcp** optionally when Serum 2 sound-design controls need deeper access than FL exposes. Use a focused FL-MCP desktop path before a general desktop MCP. Use existing audio/DSP tools and render routes first; do not build a custom VST host or a monolithic MCP server until the acceptance suite identifies a concrete gap. The unknown critical path is audio returned to the running Astra agent.
+Adopt **FL-MCP** as the provisional main integration because it covers the most relevant production operations in a compact interface and has explicit evidence for routes beyond the MIDI scripting API. Keep the skill independent of backend details through capability discovery. Treat **Serum 1** as the primary Serum compatibility target. Use the existing FL wrapper, exposed parameters and focused GUI, with native FXP saving and verified FLP reopen. Do not install serum-mcp for Serum 1. Use a focused FL-MCP desktop path before a general desktop MCP. Use existing audio/DSP tools and render routes first; do not build a custom VST host or a monolithic MCP server until the acceptance suite identifies a concrete gap. The unknown critical path is audio returned to the running Astra agent.
 
 The goal is an AI producer with a DAW, not an automatic track generator that replaces the user's creative ideas. The author's audio sketch supplies musical decisions; the agent performs sound design and arrangement in editable FL Studio project format. Generic genre generators and automatic harmony correction are not the default composition path.
 
@@ -41,9 +41,19 @@ The official API does not amount to complete DAW remote control: direct arbitrar
 
 [VST3 parameters and automation](https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical%2BDocumentation/Parameters%2BAutomation/Index.html) establishes host control of parameters the plugin exports; internal graph/matrix shapes may be opaque. [Spotify Pedalboard](https://github.com/spotify/pedalboard) offers VST3/AU hosting and MIDI render, useful for prototype-level isolated instrument auditions. [Pedalboard issue #394](https://github.com/spotify/pedalboard/issues/394) illustrates possible editor/host-threading challenges with some plugins; test rather than assume every plugin can render headlessly. [JUCE](https://juce.com/) and VST3 SDK are potential lower-level host implementation paths, not required dependencies at this stage. Verify plugin state round-trip into FL, especially parameter scaling, plugin ID/version, external dependencies and sample timing.
 
-### Serum-specific finding
+### Serum-specific finding: Serum 1 baseline
 
-[Celian-mrc/serum-mcp](https://github.com/Celian-mrc/serum-mcp) (MIT; package 0.1.0 alpha, [reviewed commit](https://github.com/Celian-mrc/serum-mcp/tree/7d76936897e80f1b46aa4e111d4f2da67b457acb)) provides a typed mapping into a reverse-engineered Serum 2 preset format. [README](https://github.com/Celian-mrc/serum-mcp/blob/7d76936897e80f1b46aa4e111d4f2da67b457acb/README.md), [parameter schema](https://github.com/Celian-mrc/serum-mcp/blob/7d76936897e80f1b46aa4e111d4f2da67b457acb/docs/PARAMETER_SCHEMA.md) and [server](https://github.com/Celian-mrc/serum-mcp/blob/7d76936897e80f1b46aa4e111d4f2da67b457acb/src/serum_mcp/server.py) explain its boundaries and provenance. It allows from-init patch generation, edit, describe and parameter lookup without a second LLM; no DAW interaction, no audio audition, no MIDI. It may write external wavetables/sample dependencies. It is valuable as an optional synth authoring module, paired with FL playback/render and verified state loading. Serum 1 needs a different route. No need to adopt a separate paid AI preset generator.
+[Xfer support](https://support.xferrecords.com/article/62-can-i-still-purchase-serum-1) identifies the native Serum 1 .fxp preset format. [Xfer forum, December 2024](https://xferrecords.com/forums/general/can-t-get-vst2-to-show-up) discusses both VST2 and VST3 installations; discover the actual build/format before choosing a host. Do not upgrade or substitute the plugin automatically.
+
+| Candidate | Serum 1 applicability | Decision |
+|---|---|---|
+| FL-MCP `fl_param` + focused UI | Loaded Serum VST2/VST3 wrapper, host-exposed knobs, UI for internal matrix and shape controls, FLP save/reopen | **Primary**; build presets from Init in the actual DAW, using native FXP save as a separate deliverable |
+| [DawDreamer](https://github.com/DBraun/DawDreamer) / [plugin guide](https://github.com/DBraun/DawDreamer/blob/main/docs/user_guide/plugin_processor.rst) | Hosts VST2 DLL/VST3, normalized parameters, MIDI, state, render and automation. User [issue #199](https://github.com/DBraun/DawDreamer/issues/199) reports working Windows 11 Serum VST2 FXP loading vs VST3 FXP failure | **Optional offline audition candidate**; actual plugin/host version and state transfer untested |
+| Pedalboard | VST3/AU, not VST2; a [Serum FXP issue](https://github.com/spotify/pedalboard/issues/277) documents preset-loading limitations | Optional only for compatible installed VST3 and confirmed state workflow |
+| [serum2vital](https://github.com/btesser/serum2vital) / [format notes](https://github.com/btesser/serum2vital/blob/main/docs/FORMATS.md) | A reverse-engineered FXP reader and documented offset/state analysis, conversion is one-way to Vital | Research reference only; not a Serum 1 preset writer or a reason to change synth |
+| [Celian-mrc/serum-mcp](https://github.com/Celian-mrc/serum-mcp/tree/7d76936897e80f1b46aa4e111d4f2da67b457acb) | Generates Serum 2 .SerumPreset only; no render or DAW control | **Excluded for Serum 1**; retained as comparative research only |
+
+For sound design, initialize a dedicated Serum 1 channel, enumerate real parameters, set and read groups, use focused GUI when the matrix/curves are not exposed, audition with FL's hidden render and save the native preset with Serum. Optionally establish a reusable neutral modulation/macro baseline to minimize GUI edits. Because the same parameter IDs/values may differ between formats and versions, verify a parameter mapping on the same plugin identity and compare the loaded final patch with its audition. A raw external state file is not necessarily a valid FXP or FLP. Do not claim complete parameter access or programmatic native FXP synthesis without passing the acceptance tests.
 
 ## 3. Audio understanding and prompts (official OpenAI)
 
@@ -68,12 +78,10 @@ flowchart TD
     U[Author and original audio] --> A[Codex / Astra]
     A --> S[Producer skill and compact working score]
     S --> F[FL-MCP: primary DAW bridge]
-    S --> P[Optional Serum 2 preset MCP]
     S --> D[Local audio / library analysis]
-    P --> F
     F --> FL[FL Studio and installed instruments]
     FL --> R[Saved-copy background FL render]
-    S -. tested fallback .-> V[Isolated VST host]
+    S -. optional after tests .-> V[Isolated VST2/VST3 host]
     V --> R2[Short candidate audio]
     R --> Q[Verify and compare]
     R2 --> Q
@@ -88,4 +96,4 @@ Primary workflow: discover → protect project → assess audio and intended for
 
 This first repository iteration contains the skill, references, and a minimal diagnostic MCP audio server. No FL Studio or Serum installation/configuration has been performed; upstream source inspected but not executed on the user's workstation. The probe has a real local MCP-protocol test (SDK client received native audio content, decoded valid WAV and matched three randomized expected sequences). That only validates the probe, not Astra's ability to hear it. No audio content from user was included in the repository.
 
-Next priority: (A) verify real Codex audio attachment and MCP return; (B) validate FL-MCP on target Windows build; (C) make a scratch editable FLP with note placement, automation and isolated WAV render; (D) determine Serum generation/control/state transfer; (E) test the user's original beatbox, document quality metrics and actual budget. Add a production audio-return bridge or adapter only if the probe confirms the client can consume it and there is a demonstrated need. If primary tool fails a gate, choose the small verified fallback, not a speculative complete rewrite.
+Next priority: (A) verify real Codex audio attachment and MCP return; (B) validate FL-MCP on target Windows build; (C) make a scratch editable FLP with note placement, automation and isolated WAV render; (D) determine Serum 1 from-init control, native FXP save and optional VST2/VST3 state transfer; (E) test the user's original beatbox, document quality metrics and actual budget. Add a production audio-return bridge or adapter only if the probe confirms the client can consume it and there is a demonstrated need. If primary tool fails a gate, choose the small verified fallback, not a speculative complete rewrite.

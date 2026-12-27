@@ -13,8 +13,8 @@ Run in a disposable project with permission. Never use the only copy of an exist
 | B4 | Routing/effect | Load simple instrument/effect, route insert, adjust named parameter, verify after save/reopen | Focused UI/manual with consent |
 | C1 | Hidden FL render | Non-silent WAV from disposable saved project, no user focus or open project mutation; duration/tails correct | One approved foreground render |
 | C2 | Synth design | Initialize installed synth, program a tone and modulated variant; hear/measure difference, preserve state after reopen | Other synth; calibrated parameters/UI |
-| C3 | Serum 2 preset | Generate scratch patch, load in licensed Serum 2, inspect/play, save/reopen; optional external assets resolve | Skip for Serum 1; use live exposed parameters |
-| C4 | Offline VST state | Host loads same VST3, parameter set/read, MIDI render, state import into FL; compare consistent phrase | Stay inside FL; no arbitrary state injection |
+| C3 | Serum 1 from-init patch | Discover actual VST2/VST3 identity and parameter names; create scratch patch, change exposed parameters and one meaningful internal LFO/matrix mapping, verify audio, save native FXP via Serum and reopen FLP; compare the same phrase after reload | FL wrapper + focused GUI; document missing controls, no Serum 2 upgrade |
+| C4 | Offline VST state (optional) | Test the same Serum 1 VST2/VST3 format with a compatible host (DawDreamer candidate; Pedalboard only for VST3); parameter set/read, MIDI render, state transfer or verified recreation in FL; compare consistent phrase | Stay inside FL; no arbitrary state injection |
 | C5 | Parallel isolation | Two bounded independent jobs if resources allow; verify correct outputs and no cross-state/focus conflicts | Single worker |
 | D1 | Beatbox test set | Author rates motif, groove, expressive gestures, layers, form and sound; repeated artifacts omitted only when justified | Adjust prompt or route ambiguous segments to user |
 | D2 | Complete production | Reopened playable FLP with named tracks, editable notes, intentional automation, stable routing, linked deps and meaningful audio QC | Deliver partial and exact blocker |
