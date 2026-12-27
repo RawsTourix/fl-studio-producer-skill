@@ -1,0 +1,4 @@
+interface:
+  display_name: "FL Studio Producer"
+  short_description: "Arrange, design sounds and verify FL Studio projects."
+  default_prompt: "Use $fl-studio-producer to help with my FL Studio production or set up the missing local tools."
